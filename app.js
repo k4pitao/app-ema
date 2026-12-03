@@ -710,7 +710,15 @@ document.addEventListener('submit', async e => {
     const erro = document.getElementById('login-erro'); erro.textContent = '';
     const btn = f.querySelector('button'); btn.disabled = true;
     try { await api.login(f.email.value.trim(), f.password.value); estado.ultimaSync = null; render(); await sincronizar(); }
-    catch (err) { erro.textContent = err instanceof AuthError ? 'Email ou palavra-passe errados.' : 'Sem ligação. Tentar outra vez.'; }
+    catch (err) {
+      const m = String(err.message || '');
+      erro.textContent = !(err instanceof AuthError) ? 'Sem ligação. Tentar outra vez.'
+        : /invalid login credentials/i.test(m) ? 'Email ou palavra-passe errados.'
+        : /not confirmed/i.test(m) ? 'Conta ainda não confirmada (Supabase › Authentication › Users).'
+        : /logins are disabled|provider.*disabled/i.test(m) ? 'O login por email está desligado no Supabase (Sign In / Providers › Email).'
+        : /invalid api key/i.test(m) ? 'Chave do Supabase errada no config.js.'
+        : `Erro do Supabase: ${m}`;
+    }
     btn.disabled = false; return;
   }
   if (f.id === 'f-hora') { reg.data_hora = new Date(f.dh.value).toISOString(); reg.horaEditada = true; fecharModal(); render(); return; }
