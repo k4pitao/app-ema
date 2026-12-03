@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2E5266">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acompanhamento</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="barra" hidden></div>
+  <main id="main"></main>
+  <nav id="nav" hidden>
+    <a href="#inicio"     data-tab="inicio"><span>🏠</span>Início</a>
+    <a href="#crises"     data-tab="crises"><span>📊</span>Crises</a>
+    <a href="#medicacao"  data-tab="medicacao"><span>💊</span>Medicação</a>
+    <a href="#emergencia" data-tab="emergencia" class="tab-emerg"><span>🚑</span>Emergência</a>
+    <a href="#mais"       data-tab="mais"><span>☰</span>Mais</a>
+  </nav>
+  <div id="modal" hidden></div>
+  <div id="toast" hidden></div>
+  <div id="print"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
+</body>
+</html>
